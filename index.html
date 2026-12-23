@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Academics | Class 11</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#0b1020;
+  --card:#141c30;
+  --card2:#19243a;
+  --border:#293650;
+  --text:#f1f5ff;
+  --muted:#91a0b9;
+  --green:#48dfaa;
+  --blue:#659cff;
+  --red:#ff7185;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+
+header {
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(110deg,#111c30,#10182a);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#48dfaa,#279b83);
+  display:grid;
+  place-items:center;
+  color:#08251d;
+  font-size:22px;
+  font-weight:900;
+  box-shadow:0 5px 20px #48dfaa30;
+}
+
+.logo-text {
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1.4px;
+}
+
+.logo-text span {color:var(--green);}
+
+.logo small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:4px;
+}
+
+.header-tag {
+  color:var(--green);
+  background:#16352f;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.container {
+  max-width:1200px;
+  margin:auto;
+  padding:40px 22px;
+}
+
+.welcome {margin-bottom:30px;}
+
+.welcome h1 {
+  font-size:clamp(27px,5vw,38px);
+  margin-bottom:10px;
+}
+
+.welcome h1 span {color:var(--green);}
+
+.welcome p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:35px;
+}
+
+.stat-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+}
+
+.stat-card p {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:13px;
+}
+
+.stat-card h2 {
+  font-size:27px;
+  font-weight:800;
+}
+
+.green {color:var(--green);}
+.blue {color:var(--blue);}
+
+.progress-wrap {
+  margin-top:15px;
+  height:7px;
+  background:#293650;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress {
+  height:100%;
+  background:var(--green);
+  width:0%;
+  transition:width .4s;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.section-heading h2 {font-size:21px;}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+.subjects {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.subject-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  transition:.2s;
+}
+
+.subject-card:hover {
+  border-color:#526887;
+  transform:translateY(-2px);
+}
+
+.subject-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
+}
+
+.subject-top h3 {font-size:16px;}
+
+.subject-icon {
+  width:39px;
+  height:39px;
+  border-radius:11px;
+  background:#203c3b;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-size:19px;
+}
+
+.subject-percentage {
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.subject-info {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:13px;
+}
+
+.edit-btn {
+  width:100%;
+  margin-top:17px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  padding:11px;
+  border-radius:9px;
+  color:var(--text);
+  cursor:pointer;
+  font-weight:600;
+  transition:.2s;
+}
+
+.edit-btn:hover {
+  background:#263650;
+  border-color:var(--green);
+}
+
+.add-test-btn {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--green);
+  color:#08251d;
+  padding:12px 18px;
+  border:0;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+  font-family:inherit;
+}
+
+.add-test-btn:hover {
+  background:#75efc1;
+  transform:translateY(-2px);
+}
+
+.add-test-btn span {font-size:20px;}
+
+.panel {
+  margin-top:35px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+}
+
+.panel h2 {
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.panel > p {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
+  line-height:1.6;
+}
+
+.table-wrap {overflow-x:auto;}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
+th,td {
+  padding:14px 12px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+th {
+  color:var(--muted);
+  font-weight:600;
+  background:var(--card2);
+}
+
+td:first-child {
+  text-align:left;
+  font-weight:600;
+}
+
+.goal-field {max-width:250px;}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.field input {
+  width:100%;
+  min-width:0;
+  background:#0d1526;
+  color:white;
+  border:1px solid #35445f;
+  border-radius:8px;
+  padding:11px 7px;
+  outline:none;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.field input:focus {border-color:var(--green);}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#000b;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:10;
+}
+
+.modal.active {display:flex;}
+
+.modal-box {
+  background:#141e32;
+  border:1px solid var(--border);
+  width:100%;
+  max-width:570px;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:17px;
+  padding:24px;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.close {
+  background:none;
+  border:none;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.test-row {
+  background:#1a263d;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:13px;
+}
+
+.test-row h4 {
+  margin-bottom:13px;
+  font-size:14px;
+}
+
+.inputs {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.save-btn {
+  width:100%;
+  padding:14px;
+  margin-top:13px;
+  background:var(--green);
+  color:#08251d;
+  font-size:14px;
+  font-weight:800;
+  border:none;
+  border-radius:9px;
+  cursor:pointer;
+}
+
+.save-btn:hover {background:#75efc1;}
+
+.secondary-btn {
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 15px;
+  font-size:12px;
+}
+
+@media(max-width:700px) {
+  header {padding:18px;}
+  .container {padding:30px 15px;}
+  .stats {grid-template-columns:1fr;}
+  .subjects {grid-template-columns:1fr;}
+  .stat-card {padding:18px;}
+}
+
+@media(max-width:380px) {
+  .inputs {gap:5px;}
+  .field label {font-size:9px;}
+  .field input {font-size:12px;}
+  .logo-text {font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">A</div>
+    <div class="logo-text">
+      MY <span>ACADEMICS</span>
+      <small>TRACK · IMPROVE · ACHIEVE</small>
+    </div>
+  </div>
+  <div class="header-tag">CLASS 11TH</div>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h1>My Academic <span>Dashboard.</span></h1>
+    <p>
+      Track your marks. Measure your progress.
+      Work harder and become better with every test.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <p>Overall Percentage</p>
+      <h2 class="green" id="percentage">0.00%</h2>
+      <div class="progress-wrap">
+        <div class="progress" id="mainProgress"></div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <p>Marks Obtained</p>
+      <h2 class="blue" id="obtained">0</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Total Possible Marks</p>
+      <h2 id="total">0</h2>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <div>
+        <h2>My Subjects</h2>
+        <p id="testCount">6 tests available</p>
+      </div>
+
+      <button class="add-test-btn" onclick="addTest()">
+        <span>+</span> Add New Test
+      </button>
+    </div>
+
+    <div class="subjects" id="subjects"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Performance Overview</h2>
+    <p>Your subject-wise results based on your actual marks.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Obtained</th>
+            <th>Total</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody id="overview"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>My Goal</h2>
+    <p>Set a target percentage and see how close you are.</p>
+
+    <div class="field goal-field">
+      <label>MY TARGET PERCENTAGE (%)</label>
+      <input id="goal" type="number" min="0" max="100"
+        placeholder="e.g. 85">
+    </div>
+
+    <div style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px">
+        <span style="color:var(--muted)">Progress towards goal</span>
+        <strong id="goalText">0%</strong>
+      </div>
+      <div class="progress-wrap" style="height:10px">
+        <div class="progress" id="goalProgress"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Data Management</h2>
+    <p>Your data is automatically stored in this browser. Download a backup to keep a copy.</p>
+
+    <div class="actions">
+      <button class="save-btn" style="width:auto;margin:0"
+        onclick="exportData()">Download Backup</button>
+
+      <button class="secondary-btn" onclick="resetData()">
+        Reset All Data
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  MY ACADEMICS © 2026 · Every mark counts. Keep improving.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle">Subject</h2>
+        <p style="color:var(--muted);font-size:12px;margin-top:6px">
+          Enter your marks for each test.
+        </p>
+      </div>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+
+    <div id="testInputs"></div>
+
+    <button class="save-btn" onclick="saveMarks()">
+      Save Subject Marks
+    </button>
+  </div>
+</div>
+
+<script>
+
+const subjectNames = [
+  "Math",
+  "Physics",
+  "Computer",
+  "English",
+  "Urdu",
+  "Islamiat",
+  "Tarjma Quran"
+];
+
+const subjectIcons = [
+  "∑","⚛","⌘","A","ع","☪","ق"
+];
+
+const STORAGE_KEY = "myAcademicsDataV1";
+
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+let currentSubject = null;
+
+// Create subjects and preserve existing data
+
+subjectNames.forEach(name => {
+  if (!Array.isArray(data[name])) {
+    data[name] = Array.from({length:6}, () => ({
+      total:"",
+      expected:"",
+      obtained:""
+    }));
+  }
+
+  // Make sure every subject has the same test count
+  while (data[name].length < 6) {
+    data[name].push({
+      total:"",
+      expected:"",
+      obtained:""
+    });
+  }
+});
+
+// Save data
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// Get number of tests
+
+function getTestCount() {
+  return Math.max(6, ...subjectNames.map(name => data[name].length));
+}
+
+// ADD NEW TEST TO ALL SUBJECTS
+
+function addTest() {
+
+  const nextTest = getTestCount() + 1;
+
+  const confirmed = confirm(
+    `Add Test ${nextTest} to all 7 subjects?`
+  );
+
+  if (!confirmed) return;
+
+  subjectNames.forEach(name => {
+    data[name].push({
+      total:"",
+      expected:"",
+      obtained:""
+    });
+  });
+
+  saveData();
+  renderDashboard();
+
+  alert(
+    `Test ${nextTest} has been added successfully to all 7 subjects!`
+  );
+}
+
+// Calculate results
+
+function calculate(name) {
+  let total = 0;
+  let obtained = 0;
+  let expected = 0;
+
+  data[name].forEach(test => {
+    total += Number(test.total) || 0;
+    obtained += Number(test.obtained) || 0;
+    expected += Number(test.expected) || 0;
+  });
+
+  return {
+    total,
+    obtained,
+    expected,
+    percentage: total > 0
+      ? (obtained / total) * 100
+      : 0
+  };
+}
+
+// Render subjects
+
+function renderSubjects() {
+
+  const container = document.getElementById("subjects");
+
+  container.innerHTML = subjectNames.map((name,i) => {
+
+    const result = calculate(name);
+
+    return `
+      <div class="subject-card">
+
+        <div class="subject-top">
+          <h3>${name}</h3>
+          <div class="subject-icon">${subjectIcons[i]}</div>
+        </div>
+
+        <div class="subject-percentage green">
+          ${result.percentage.toFixed(2)}%
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress"
+            style="width:${Math.min(result.percentage,100)}%">
+          </div>
+        </div>
+
+        <div class="subject-info">
+          ${result.obtained} / ${result.total} marks obtained
+          · ${data[name].length} tests
+        </div>
+
+        <button class="edit-btn"
+          onclick="openModal('${name}')">
+          Edit Test Marks →
+        </button>
+
+      </div>
+    `;
+  }).join("");
+}
+
+// Dashboard
+
+function renderDashboard() {
+
+  let totalMarks = 0;
+  let obtainedMarks = 0;
+
+  subjectNames.forEach(name => {
+    const r = calculate(name);
+    totalMarks += r.total;
+    obtainedMarks += r.obtained;
+  });
+
+  const percentage = totalMarks > 0
+    ? (obtainedMarks / totalMarks) * 100
+    : 0;
+
+  document.getElementById("percentage").textContent =
+    percentage.toFixed(2) + "%";
+
+  document.getElementById("obtained").textContent =
+    obtainedMarks;
+
+  document.getElementById("total").textContent =
+    totalMarks;
+
+  document.getElementById("mainProgress").style.width =
+    Math.min(percentage,100) + "%";
+
+  document.getElementById("testCount").textContent =
+    getTestCount() + " tests available";
+
+  renderOverview();
+  renderSubjects();
+  updateGoal();
+}
+
+// Performance table
+
+function renderOverview() {
+
+  const tbody = document.getElementById("overview");
+
+  tbody.innerHTML = subjectNames.map(name => {
+
+    const r = calculate(name);
+
+    return `
+      <tr>
+        <td>${name}</td>
+        <td>${r.obtained}</td>
+        <td>${r.total}</td>
+        <td style="color:var(--green)">
+          ${r.percentage.toFixed(2)}%
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+// Open modal
+
+function openModal(name) {
+
+  currentSubject = name;
+
+  document.getElementById("modalTitle").textContent = name;
+
+  const container = document.getElementById("testInputs");
+
+  container.innerHTML = data[name].map((test,index) => `
+    <div class="test-row">
+
+      <h4>Test ${index + 1}</h4>
+
+      <div class="inputs">
+
+        <div class="field">
+          <label>Total Marks</label>
+          <input type="number" min="0"
+            id="total-${index}"
+            placeholder="e.g. 50"
+            value="${test.total}">
+        </div>
+
+        <div class="field">
+          <label>Expected</label>
+          <input type="number" min="0"
+            id="expected-${index}"
+            placeholder="e.g. 40"
+            value="${test.expected}">
+        </div>
+
+        <div class="field">
+          <label>Obtained</label>
+          <input type="number" min="0"
+            id="obtained-${index}"
+            placeholder="e.g. 38"
+            value="${test.obtained}">
+        </div>
+
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("modal").classList.add("active");
+}
+
+// Save marks for all available tests
+
+function saveMarks() {
+
+  const newTests = [];
+
+  for (let i = 0; i < data[currentSubject].length; i++) {
+
+    const totalInput = document.getElementById(`total-${i}`).value;
+    const expectedInput = document.getElementById(`expected-${i}`).value;
+    const obtainedInput = document.getElementById(`obtained-${i}`).value;
+
+    const total = totalInput === "" ? "" : Number(totalInput);
+    const expected = expectedInput === "" ? "" : Number(expectedInput);
+    const obtained = obtainedInput === "" ? "" : Number(obtainedInput);
+
+    if (
+      [total,expected,obtained].some(
+        value => value !== "" &&
+        (!Number.isFinite(value) || value < 0)
+      )
+    ) {
+      alert("Please enter valid non-negative marks.");
+      return;
+    }
+
+    if (
+      (total !== "" && expected !== "" && expected > total) ||
+      (total !== "" && obtained !== "" && obtained > total)
+    ) {
+      alert(`Test ${i+1}: Marks cannot exceed total marks.`);
+      return;
+    }
+
+    newTests.push({
+      total,
+      expected,
+      obtained
+    });
+  }
+
+  data[currentSubject] = newTests;
+
+  saveData();
+  closeModal();
+  renderDashboard();
+}
+
+// Close modal
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+
+// Goal tracking
+
+const goalInput = document.getElementById("goal");
+
+goalInput.value = localStorage.getItem("academicGoal") || "";
+
+goalInput.addEventListener("input", () => {
+
+  const value = Number(goalInput.value);
+
+  if (goalInput.value !== "" && (value < 0 || value > 100)) {
+    goalInput.setCustomValidity("Enter a goal between 0 and 100.");
+  } else {
+    goalInput.setCustomValidity("");
+    localStorage.setItem("academicGoal",goalInput.value);
+    updateGoal();
+  }
+});
+
+function updateGoal() {
+
+  const goal = Number(goalInput.value) || 0;
+
+  let total = 0;
+  let obtained = 0;
+
+  subjectNames.forEach(name => {
+    const r = calculate(name);
+    total += r.total;
+    obtained += r.obtained;
+  });
+
+  const percentage = total > 0
+    ? (obtained / total) * 100
+    : 0;
+
+  const progress = goal > 0
+    ? Math.min((percentage / goal) * 100,100)
+    : 0;
+
+  document.getElementById("goalProgress").style.width =
+    progress + "%";
+
+  document.getElementById("goalText").textContent =
+    goal > 0 ? progress.toFixed(1) + "% of goal" : "Set a goal";
+}
+
+// Download backup
+
+function exportData() {
+
+  const backup = {
+    subjects:data,
+    goal:goalInput.value
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "my-academic-marks-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+// Reset
+
+function resetData() {
+
+  const confirmed = confirm(
+    "Are you sure? This will permanently clear all your marks."
+  );
+
+  if (!confirmed) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  data = {};
+
+  subjectNames.forEach(name => {
+    data[name] = Array.from({length:6},() => ({
+      total:"",
+      expected:"",
+      obtained:""
+    }));
+  });
+
+  saveData();
+  renderDashboard();
+}
+
+// Close modal on outside click
+
+document.getElementById("modal").addEventListener("click",e => {
+  if (e.target.id === "modal") closeModal();
+});
+
+// Start website
+
+saveData();
+renderDashboard();
+
+</script>
+
+</body>
+</html>
